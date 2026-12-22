@@ -453,37 +453,20 @@ function submitOrder(e) {
   e.preventDefault();
   const name = $("customerName").value.trim();
   const phone = $("customerPhone").value.trim();
-  const email = $("customerEmail").value.trim();
-  const department = $("customerDepartment").value.trim();
   const city = $("customerCity").value.trim();
   const neighborhood = $("customerNeighborhood").value.trim();
-  const postalCode = $("customerPostalCode").value.trim();
-  const roadType = $("customerRoadType").value.trim();
-  const addressNumber = $("customerAddressNumber").value.trim();
-  const unit = $("customerUnit").value.trim();
-  const tower = $("customerTower").value.trim();
+  const address = $("customerAddress").value.trim();
   const notes = $("customerNotes").value.trim();
 
-  const lines = cart
-    .map((i) => {
-      const sizeText = i.bundleMode === "full"
-        ? Object.entries(i.componentSizes || {}).map(([cid, size]) => `${product(cid).name} ${size}`).join(" / ")
-        : `${i.color ? i.color + " — " : ""}Talla ${i.size}`;
-      return `• ${cartLineName(i)} — ${sizeText} — x${i.qty} — ${money(cartLinePrice(i) * i.qty)}`;
-    })
-    .join("\n");
+  const lines = cart.map((i) => {
+    const sizeText = i.bundleMode === "full"
+      ? Object.entries(i.componentSizes || {}).map(([cid, size]) => `${product(cid).name} ${size}`).join(" / ")
+      : `${i.color ? i.color + " — " : ""}Talla ${i.size}`;
+    return `• ${cartLineName(i)} — ${sizeText} — x${i.qty} — ${money(cartLinePrice(i) * i.qty)}`;
+  }).join("\n");
 
-  const addressLine = `${roadType} ${addressNumber}${unit ? `, ${unit}` : ""}${tower ? `, ${tower}` : ""}`;
-  const text =
-    `Hola SZAS, quiero realizar este pedido:\n\n${lines}\n\nTOTAL: ${money(cartTotalValue())}\n\n` +
-    `DATOS DEL CLIENTE\nNombre: ${name}\nWhatsApp: ${phone}` +
-    (email ? `\nCorreo: ${email}` : "") +
-    `\n\nDIRECCIÓN DE ENTREGA\nDepartamento: ${department}\nCiudad / municipio: ${city}\nBarrio: ${neighborhood}` +
-    (postalCode ? `\nCódigo postal: ${postalCode}` : "") +
-    `\nDirección: ${addressLine}` +
-    (notes ? `\nIndicaciones: ${notes}` : "");
-
-  window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`, "_blank");
+  const text = `Hola SZAS, quiero realizar este pedido:\n\n${lines}\n\nTOTAL: ${money(cartTotalValue())}\n\nDATOS DEL CLIENTE\nNombre: ${name}\nWhatsApp: ${phone}\nCiudad: ${city}\nBarrio: ${neighborhood}\nDirección: ${address}` + (notes ? `\nIndicaciones: ${notes}` : "");
+  window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
 }
 
 /* ---- Menú móvil ---- */
@@ -543,7 +526,10 @@ function setupSocialLinks() {
 }
 
 /* ---- Init ---- */
-function init() {
+async function init() {
+  if (window.SZASStore && typeof window.SZASStore.loadPublicProducts === "function") {
+    try { await window.SZASStore.loadPublicProducts(); } catch (err) { console.warn("[SZAS] Se usa el catálogo local de respaldo.", err); }
+  }
   validateConfig();
   renderFilters();
   renderProducts();
