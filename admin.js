@@ -40,7 +40,22 @@
 }
  $('productForm').addEventListener('submit',async e=>{e.preventDefault();$('saveProduct').disabled=true;msg('formMessage','Guardando producto…');try{const name=$('productName').value.trim();const slug=$('editingSlug').value||slugify(name);if(!slug)throw new Error('Escribe un nombre válido.');let details={};const raw=$('productDetails').value.trim();if(raw){try{details=JSON.parse(raw);}catch{throw new Error('Los datos adicionales no son JSON válido.');}if(!details||Array.isArray(details)||typeof details!=='object')throw new Error('Los datos adicionales deben ser un objeto JSON.');}
  const old=cached.find(p=>p.slug===slug);let imageUrl=old?.image_url||null;const file=$('productImage').files[0];if(file)imageUrl=await uploadPhoto(file,slug);
- if(imageUrl){const extraImages=Array.isArray(details.images)?details.images:[];details.images=[imageUrl,...extraImages.filter(x=>x!==imageUrl)];}
+const additionalFiles = Array.from($('additionalImages').files || []);
+const uploadedAdditional = await uploadAdditionalPhotos(additionalFiles, slug);
+
+const previousImages = Array.isArray(old?.details?.images)
+  ? old.details.images
+  : [];
+
+const extraImages = [
+  ...previousImages,
+  ...uploadedAdditional
+];
+
+details.images = [
+  ...(imageUrl ? [imageUrl] : []),
+  ...extraImages.filter(url => url !== imageUrl)
+];
  details.id=details.id||slug;const sizes=$('productSizes').value.split(',').map(x=>x.trim()).filter(Boolean).join(', ');
  const row={slug,name,price:Number($('productPrice').value),description:$('productDescription').value.trim(),category:$('productCategory').value,image_url:imageUrl,sizes,available:true,active:$('productActive').checked,details};
  const {error}=await client.from('productos').upsert(row,{onConflict:'slug'});if(error)throw error;msg('formMessage','Producto guardado correctamente.','ok');resetForm();await loadProducts();
