@@ -1,6 +1,41 @@
 (function(){
  const $=id=>document.getElementById(id); const client=window.supabase.createClient(window.SZAS_SUPABASE_URL,window.SZAS_SUPABASE_PUBLISHABLE_KEY);
  let currentUser=null; let cached=[];
+ let productColors = [];
+
+function renderColors() {
+  const list = $('colorList');
+
+  list.innerHTML = productColors.map((color, index) => `
+    <div class="colorItem" style="display:flex;align-items:center;gap:10px;margin:10px 0">
+      <span style="width:28px;height:28px;border-radius:50%;background:${esc(color.hex)};border:1px solid #ccc"></span>
+      <strong>${esc(color.name)}</strong>
+      <small>${esc(color.hex)}</small>
+      <button type="button" data-remove-color="${index}">ELIMINAR</button>
+    </div>
+  `).join('');
+
+  list.querySelectorAll('[data-remove-color]').forEach(button => {
+    button.onclick = () => {
+      productColors.splice(Number(button.dataset.removeColor), 1);
+      renderColors();
+    };
+  });
+}
+
+$('addColor').addEventListener('click', () => {
+  const name = $('colorName').value.trim();
+  const hex = $('colorHex').value;
+
+  if (!name) {
+    alert('Escribe el nombre del color.');
+    return;
+  }
+
+  productColors.push({ name, hex });
+  $('colorName').value = '';
+  renderColors();
+});
  const slugify=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
  function msg(id,text,type=''){const el=$(id);el.textContent=text;el.className='message '+type;}
  function showAdmin(user){currentUser=user;$('loginPanel').hidden=true;$('adminPanel').hidden=false;loadProducts();}
