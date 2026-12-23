@@ -92,6 +92,7 @@ details.images = [
   ...(imageUrl ? [imageUrl] : []),
   ...extraImages.filter(url => url !== imageUrl)
 ];
+ details.colors = productColors;
  details.id=details.id||slug;const sizes=$('productSizes').value.split(',').map(x=>x.trim()).filter(Boolean).join(', ');
  const row={slug,name,price:Number($('productPrice').value),description:$('productDescription').value.trim(),category:$('productCategory').value,image_url:imageUrl,sizes,available:true,active:$('productActive').checked,details};
  const {error}=await client.from('productos').upsert(row,{onConflict:'slug'});if(error)throw error;msg('formMessage','Producto guardado correctamente.','ok');resetForm();await loadProducts();
