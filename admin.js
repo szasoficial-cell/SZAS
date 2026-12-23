@@ -12,6 +12,32 @@
  function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
  function resetForm(){ $('productForm').reset();$('editingSlug').value='';$('productActive').checked=true;$('productSizes').value='S, M, L, XL, XXL';$('formTitle').textContent='Agregar producto';$('saveProduct').textContent='GUARDAR PRODUCTO';$('cancelEdit').hidden=true;$('productImage').value='';$('productDetails').value=''; }
  async function uploadPhoto(file,slug){if(!file)return null;const ext=(file.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'')||'jpg';const path=`${slug}/${Date.now()}.${ext}`;const {error}=await client.storage.from('imagenes-productos').upload(path,file,{upsert:true,contentType:file.type||'image/jpeg'});if(error)throw error;return client.storage.from('imagenes-productos').getPublicUrl(path).data.publicUrl;}
+ async function uploadAdditionalPhotos(files, slug) {
+  const urls = [];
+
+  for (const file of files) {
+    const ext = (file.name.split('.').pop() || 'jpg')
+      .toLowerCase()
+      .replace(/[^a-z0-9]/g, '') || 'jpg';
+
+    const path = `${slug}/gallery/${Date.now()}-${Math.random().toString(36).slice(2)}.${ext}`;
+
+    const { error } = await client.storage
+      .from('imagenes-productos')
+      .upload(path, file, {
+        upsert: false,
+        contentType: file.type || 'image/jpeg'
+      });
+
+    if (error) throw error;
+
+    urls.push(
+      client.storage.from('imagenes-productos').getPublicUrl(path).data.publicUrl
+    );
+  }
+
+  return urls;
+}
  $('productForm').addEventListener('submit',async e=>{e.preventDefault();$('saveProduct').disabled=true;msg('formMessage','Guardando producto…');try{const name=$('productName').value.trim();const slug=$('editingSlug').value||slugify(name);if(!slug)throw new Error('Escribe un nombre válido.');let details={};const raw=$('productDetails').value.trim();if(raw){try{details=JSON.parse(raw);}catch{throw new Error('Los datos adicionales no son JSON válido.');}if(!details||Array.isArray(details)||typeof details!=='object')throw new Error('Los datos adicionales deben ser un objeto JSON.');}
  const old=cached.find(p=>p.slug===slug);let imageUrl=old?.image_url||null;const file=$('productImage').files[0];if(file)imageUrl=await uploadPhoto(file,slug);
  if(imageUrl){const extraImages=Array.isArray(details.images)?details.images:[];details.images=[imageUrl,...extraImages.filter(x=>x!==imageUrl)];}
