@@ -106,6 +106,10 @@ let PRODUCTS = [
     images: [
       "imagenes/hoodie-1.jpg",
       "imagenes/hoodie-2.jpg"
+      "imagenes/hoodie-3.jpg",
+      "imagenes/hoodie-4.jpg"
+      "imagenes/hoodie-5.jpg",
+      "imagenes/hoodie-6.jpg"
     ],
     description: "Hoodie SZAS. Selecciona tu talla para continuar.",
     sizeGuide: "hoodie"
