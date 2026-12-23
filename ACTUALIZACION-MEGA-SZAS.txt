@@ -1,0 +1,28 @@
+SZAS — ACTUALIZACIÓN DE EXPERIENCIA
+
+Incluye:
+- Búsqueda instantánea del catálogo por nombre, categoría y descripción.
+- Ordenamiento por destacados, precio ascendente/descendente y nombre.
+- Favoritos guardados en el navegador del cliente.
+- Microinteracciones en tarjetas, zoom de fotografía y estados hover.
+- Bloque editorial de marca para reforzar identidad y narrativa.
+- Aparición progresiva de secciones al desplazarse.
+- Botón para volver arriba y cierre de diálogos con Escape.
+- Mejoras responsive y respeto por prefers-reduced-motion.
+- En administración, reordenamiento de fotos mediante arrastrar y soltar, además de flechas.
+- Validación de tipo de archivo y límite de 12 MB por imagen.
+- Metadatos básicos para compartir en redes.
+- Reparación de errores de sintaxis y referencias a imágenes locales inexistentes en el catálogo de respaldo.
+
+INSTALACIÓN:
+1. Haz una copia de seguridad del repositorio actual.
+2. Descomprime este ZIP.
+3. Sube el contenido de SZAS-main a la raíz del repositorio GitHub, reemplazando los archivos existentes.
+4. No borres ni recrees tablas, buckets, políticas o usuarios de Supabase.
+5. Espera la publicación de GitHub Pages y prueba tienda y administración.
+
+IMPORTANTE:
+- Esta actualización no modifica la base de datos ni publica nada en GitHub.
+- Las funciones que dependen de Supabase requieren prueba real con las credenciales, políticas RLS y Storage actuales.
+- Los favoritos se guardan localmente en el navegador y no se sincronizan entre dispositivos.
+- Los botones de orden en el panel siguen disponibles; el arrastre funciona con mouse/trackpad.

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Administración | SZAS</title><link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<main class="shell">
+  <header><a class="brand" href="./">SZAS</a><span>ADMINISTRACIÓN</span></header>
+  <section id="loginPanel" class="panel narrow">
+    <p class="eyebrow">ACCESO PRIVADO</p><h1>Iniciar sesión</h1>
+    <p class="muted">Entra con el correo y la contraseña que registraste en Supabase.</p>
+    <form id="loginForm"><label>Correo electrónico<input id="email" type="email" required autocomplete="username"></label><label>Contraseña<input id="password" type="password" required autocomplete="current-password"></label><button>ENTRAR</button></form>
+    <p id="loginMessage" class="message" aria-live="polite"></p>
+  </section>
+  <section id="adminPanel" hidden>
+    <div class="welcome"><div><p class="eyebrow">PANEL PRIVADO</p><h1>Productos SZAS</h1><p class="muted">Crea y administra las prendas de tu tienda.</p></div><button id="logout" class="secondary">CERRAR SESIÓN</button></div>
+    <div class="columns">
+      <section class="panel"><h2 id="formTitle">Agregar producto</h2>
+        <form id="productForm">
+          <input type="hidden" id="editingSlug">
+          <label>Nombre de la prenda<input id="productName" required maxlength="100" placeholder="Ej. CAMISETA SZAS"></label>
+          <div class="two"><label>Precio (COP)<input id="productPrice" type="number" min="0" step="1" required></label><label>Categoría<select id="productCategory"><option>TOPS</option><option>OUTERWEAR</option></select></label></div>
+          <label>Descripción<textarea id="productDescription" rows="3"></textarea></label>
+          <label>Tallas (separadas por coma)<input id="productSizes" value="S, M, L, XL, XXL"></label>
+          <label>Fotografía principal<input id="productImage" type="file" accept="image/*"></label>
+          <label>Fotografías adicionales (puedes seleccionar varias)
+  <input id="additionalImages" type="file" accept="image/*" multiple>
+</label>
+<div id="additionalImagesPreview" class="gallery-editor"></div>
+          <label class="check"><input id="productActive" type="checkbox" checked> Producto visible en la tienda</label>
+          <div class="colorSection">
+  <h3>Colores disponibles</h3>
+  <p>Agrega los colores de esta prenda.</p>
+
+  <div class="colorInputs">
+    <label>
+      Nombre del color
+      <input id="colorName" type="text" placeholder="Ej. Beige">
+    </label>
+
+    <label>
+      Elegir tonalidad
+      <input id="colorHex" type="color" value="#D8C3A5">
+    </label>
+
+    <button type="button" id="addColor">AGREGAR COLOR</button>
+  </div>
+
+  <div id="colorList" class="color-list-editor"></div>
+</div>
+          <label>Datos adicionales (opcional, JSON)<textarea id="productDetails" rows="3" spellcheck="false" placeholder='{"sizeGuide":"camisa"}'></textarea></label>
+          <p class="hint">Las galerías y los colores se administran visualmente arriba. Usa este campo solo para datos especiales, como sizeGuide. Las fotografías nuevas se guardan en Supabase.</p>
+          <div class="actions"><button id="saveProduct">GUARDAR PRODUCTO</button><button type="button" id="cancelEdit" class="secondary" hidden>CANCELAR</button></div>
+        </form><p id="formMessage" class="message" aria-live="polite"></p>
+      </section>
+      <section class="panel"><div class="listHead"><h2>Catálogo</h2><button id="refresh" class="secondary">ACTUALIZAR</button></div><p class="muted">Los productos guardados aparecerán aquí.</p><div id="productList" class="productList"><p class="muted">Cargando…</p></div></section>
+    </div>
+  </section>
+  <footer><a href="./">Volver a la tienda SZAS</a></footer>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script><script src="config.js"></script><script src="admin.js"></script>
+</body></html>
