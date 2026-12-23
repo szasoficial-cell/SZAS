@@ -24,6 +24,10 @@
           <label>Descripción<textarea id="productDescription" rows="3"></textarea></label>
           <label>Tallas (separadas por coma)<input id="productSizes" value="S, M, L, XL, XXL"></label>
           <label>Fotografía principal<input id="productImage" type="file" accept="image/*"></label>
+          <label>Fotografías adicionales (puedes seleccionar varias)
+  <input id="additionalImages" type="file" accept="image/*" multiple>
+</label>
+<div id="additionalImagesPreview"></div>
           <label class="check"><input id="productActive" type="checkbox" checked> Producto visible en la tienda</label>
           <label>Datos adicionales (opcional, JSON)<textarea id="productDetails" rows="5" spellcheck="false" placeholder='{"images":["imagenes/foto-2.jpg"],"colors":[],"sizeGuide":"camisa"}'></textarea></label>
           <p class="hint">Si agregas datos adicionales, escribe JSON válido. Para empezar puedes dejar este campo vacío. La fotografía que subas se guardará en Supabase.</p>
